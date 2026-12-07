@@ -1,0 +1,44 @@
+/* Highlights on the official Platonus table. Only visual: cell text is never changed. */
+td.pgp-flag { transition: box-shadow .15s; }
+td.pgp-absent {
+  background-color: #fde2e1 !important;
+  box-shadow: inset 0 0 0 2px #d93025;
+  color: #a50e0e !important;
+  font-weight: 700 !important;
+}
+td.pgp-critical {
+  background-color: #fde2e1 !important;
+  box-shadow: inset 0 0 0 2px #d93025;
+  color: #a50e0e !important;
+  font-weight: 600 !important;
+}
+td.pgp-warning {
+  background-color: #fff4ce !important;
+  box-shadow: inset 0 0 0 2px #e8a600;
+}
+td.pgp-unknown {
+  background-color: #f3e8fd !important;
+  box-shadow: inset 0 0 0 2px #8e24aa;
+}
+td.pgp-gap {
+  box-shadow: inset 0 0 0 2px #9aa0a6;
+  background-image: repeating-linear-gradient(45deg, transparent 0 4px, rgba(0, 0, 0, .07) 4px 8px) !important;
+}
+
+/* Forecast badge next to the subject name: dashed border = "estimate, not official". */
+.pgp-badge {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 0 6px;
+  border: 1.5px dashed #3b5bdb;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  color: #3b5bdb;
+  background: #f3f5ff;
+  white-space: nowrap;
+  cursor: help;
+}
+.pgp-badge.pgp-risk-medium { border-color: #a86400; color: #a86400; background: #fff6e0; }
+.pgp-badge.pgp-risk-high { border-color: #c92a2a; color: #c92a2a; background: #fff0f0; }

@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Platonus Forecast",
+  "short_name": "Forecast",
+  "version": "1.0.0",
+  "description": "Read-only forecast of your final score in each subject from your Platonus gradebook, plus highlighting of absences and risky marks.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*/current_progress_gradebook_student*",
+        "http://*/current_progress_gradebook_student*"
+      ],
+      "js": [
+        "src/i18n.js",
+        "src/parser.js",
+        "src/model.js",
+        "src/danger.js",
+        "src/ui.js",
+        "src/content.js"
+      ],
+      "css": ["src/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Platonus Forecast",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

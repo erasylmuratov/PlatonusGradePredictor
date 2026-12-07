@@ -1,0 +1,30 @@
+:root {
+  --ink: #1f2937; --muted: #5b6472; --line: #e3e7ee; --bg: #ffffff; --soft: #f6f8fb; --accent: #3b5bdb;
+  --high: #c92a2a; --high-bg: #fff0f0; --med: #a86400; --med-bg: #fff6e0; --low: #2b8a3e; --low-bg: #ebfbee;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #e8eaf0; --muted: #a3abb9; --line: #343a46; --bg: #1c1f26; --soft: #252a33; --accent: #8ea4ff;
+    --high: #ff8787; --high-bg: #3a2224; --med: #ffc35c; --med-bg: #3a3020; --low: #69db7c; --low-bg: #1f3325; }
+}
+* { box-sizing: border-box; }
+body { width: 340px; margin: 0; padding: 14px 16px; font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+header { display: flex; align-items: center; gap: 8px; }
+h1 { font-size: 15px; margin: 0; font-weight: 650; }
+h2 { font-size: 12.5px; margin: 14px 0 6px; font-weight: 650; }
+.badge { display: inline-block; margin: 8px 0 10px; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; color: var(--accent); border: 1.5px dashed var(--accent); border-radius: 4px; padding: 2px 6px; }
+.muted { color: var(--muted); font-size: 12px; margin: 4px 0; }
+ul { list-style: none; margin: 6px 0; padding: 0; }
+li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+li:last-child { border-bottom: 0; }
+li .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+li .val { font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chip { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
+.chip.high { color: var(--high); background: var(--high-bg); }
+.chip.medium { color: var(--med); background: var(--med-bg); }
+.chip.low { color: var(--low); background: var(--low-bg); }
+.chip.final { color: var(--muted); background: var(--soft); }
+section { border-top: 1px solid var(--line); padding-top: 4px; }
+.row { display: flex; align-items: center; gap: 8px; padding: 4px 0; cursor: pointer; }
+.row.num { justify-content: space-between; }
+.row input[type=number] { width: 64px; font: inherit; padding: 2px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+footer { margin-top: 12px; }

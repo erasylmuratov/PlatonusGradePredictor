@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Platonus Forecast</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon32.png" alt="" width="20" height="20">
+    <h1 data-i18n="title">Grade forecast</h1>
+  </header>
+  <p class="badge" data-i18n="badge">FORECAST — NOT AN OFFICIAL GRADE</p>
+
+  <section id="summary">
+    <p class="muted" id="empty" data-i18n="empty">Open your Platonus “Gradebook of current progress” page to see forecasts.</p>
+    <p class="muted" id="when"></p>
+    <ul id="list"></ul>
+    <p class="muted" id="metrics"></p>
+  </section>
+
+  <section>
+    <h2 data-i18n="settings">Settings</h2>
+    <label class="row"><input type="checkbox" id="panel"> <span data-i18n="showPanel">Show forecast panel</span></label>
+    <label class="row"><input type="checkbox" id="highlights"> <span data-i18n="showHighlights">Highlight absences and risky marks</span></label>
+    <label class="row"><input type="checkbox" id="highlightGaps"> <span data-i18n="showGaps">Mark lessons with no mark yet</span></label>
+    <label class="row num"><span data-i18n="warnBelow">Warn about marks below</span> <input type="number" id="warnBelow" min="50" max="100" step="1"></label>
+    <label class="row num"><span data-i18n="failBelow">Failing mark below</span> <input type="number" id="failBelow" min="1" max="100" step="1"></label>
+  </section>
+
+  <footer class="muted" data-i18n="footer">Read-only. Never changes Platonus data, makes no academic decisions. All calculations stay in this browser.</footer>
+  <script src="popup.js"></script>
+</body>
+</html>

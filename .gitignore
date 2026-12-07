@@ -1,0 +1,21 @@
+# Packaged copies of the extension (build them again from extension/ when needed)
+*.zip
+*.crx
+*.pem
+
+# Dependencies and logs
+node_modules/
+*.log
+npm-debug.log*
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment files
+.env
+.env.*
