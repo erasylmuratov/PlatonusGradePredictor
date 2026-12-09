@@ -142,6 +142,28 @@ for (const r of results) {
   check('weak student flagged high risk', wr.every((r) => r.forecast.risk === 'high'), wr.map((r) => [r.forecast.total, r.forecast.pFail]));
 }
 
+// Switching the interface language must not change any number: same marks, names in EN / RU / KK.
+{
+  const NAMES = { en: 'Subject ', ru: 'Дисциплина ', kk: 'Пән ' };
+  const byLang = {};
+  for (const lang of ['en', 'ru', 'kk']) {
+    const tm = buildMatrices(lang);
+    for (const m of Object.values(tm)) {
+      const renamed = new Map();
+      for (const r of m.rows) {
+        if (!renamed.has(r[0].k)) renamed.set(r[0].k, { ...r[0], t: NAMES[lang] + r[0].t });
+        r[0] = renamed.get(r[0].k);
+      }
+    }
+    const hist = Object.entries(tm).filter(([t]) => t !== '2026-1').flatMap(([, m]) => PGP.structure(m).subjects);
+    const mdl = PGP.trainAndValidate(hist);
+    byLang[lang] = PGP.forecastAll(PGP.structure(tm['2026-1']).subjects, mdl)
+      .map((r) => [r.forecast.total, r.forecast.low, r.forecast.high, r.forecast.letter, r.forecast.pFail].join('/')).join(' ');
+  }
+  check('forecast is the same in EN and RU', byLang.en === byLang.ru, byLang);
+  check('forecast is the same in EN and KK', byLang.en === byLang.kk, byLang);
+}
+
 // Completed subject returns the official value, untouched.
 {
   const done = history.find((s) => PGP.isComplete(s) && PGP.subjectKind(s) === 'regular');

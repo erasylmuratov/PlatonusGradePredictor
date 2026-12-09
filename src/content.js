@@ -99,26 +99,41 @@
     return all;
   }
 
-  let state = { clearDangers: () => {}, panel: null };
+  let state = { clearDangers: () => {}, panel: null, table: null, signature: '' };
+  let runId = 0;
+
+  /** What the table currently says (our own badges excluded). Changes when Platonus redraws it, e.g. in another language. */
+  function tableSignature(table) {
+    return [...table.rows].map((row) => [...row.cells].map(PGP.cellText).join('\t')).join('\n');
+  }
+
+  function clearOverlay() {
+    state.clearDangers();
+    state.clearDangers = () => {};
+    PGP.removeBadges();
+    if (state.panel) { state.panel.remove(); state.panel = null; }
+  }
 
   async function run() {
+    const id = ++runId;
     const table = PGP.findGradebookTable(document);
-    if (!table) return;
+    if (!table) { clearOverlay(); state.table = null; state.signature = ''; return; }
+    state.table = table;
+    state.signature = tableSignature(table);
     const settings = Object.assign({}, PGP.DEFAULT_SETTINGS, await store.get(KEYS.settings));
     const uiState = (await store.get(KEYS.ui)) || {};
+    if (id !== runId) return; // a newer run started while we waited
+    clearOverlay();
     const { matrix, elements } = PGP.readTableDom(table);
     const lang = PGP.detectLang(matrix.labels);
     const S = PGP.t(lang);
     const { subjects } = PGP.structure(matrix);
 
     // 1. Highlights (instant, before any network).
-    state.clearDangers();
     const dangers = PGP.findDangers(subjects, settings);
     state.clearDangers = settings.highlights ? PGP.applyDangers(dangers, elements, S, settings) : () => {};
 
     // 2. Forecast panel.
-    PGP.removeBadges();
-    if (state.panel) { state.panel.remove(); state.panel = null; }
     if (!settings.panel) return;
     const panel = PGP.createPanel(table, S, {
       collapsed: uiState.collapsed,
@@ -128,6 +143,7 @@
     panel.showLoading();
 
     const history = await loadHistory();
+    if (id !== runId) return; // the page changed while past terms were loading
     const model = PGP.trainAndValidate(history);
     const results = PGP.forecastAll(subjects, model);
     panel.render({ results, model, dangerSummary: PGP.summarize(dangers), settings });
@@ -162,4 +178,17 @@
       if (area === 'local' && changes[KEYS.settings]) run().catch((e) => console.warn('[Platonus Forecast]', e));
     });
   } catch (e) { /* not in extension context */ }
+
+  // Platonus can redraw the table without reloading the page (for example when the
+  // interface language is switched). Read it again then, instead of keeping highlights,
+  // badges and names that belong to the old table.
+  let pending = null;
+  new MutationObserver(() => {
+    clearTimeout(pending);
+    pending = setTimeout(() => {
+      const table = PGP.findGradebookTable(document);
+      if (table === state.table && (!table || tableSignature(table) === state.signature)) return;
+      run().catch((e) => console.warn('[Platonus Forecast]', e));
+    }, 400);
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
 })();

@@ -55,6 +55,19 @@
     return null;
   }
 
+  /** Cell text without anything this extension added (the forecast badge in the subject cell). */
+  function cellText(cell) {
+    let text = '';
+    const walk = (node) => {
+      for (const n of node.childNodes) {
+        if (n.nodeType === 3) text += n.nodeValue;
+        else if (n.nodeType === 1 && !(n.classList && n.classList.contains('pgp-badge'))) walk(n);
+      }
+    };
+    walk(cell);
+    return text.replace(/\s+/g, ' ').trim();
+  }
+
   function isGray(cell) {
     const style = (cell.getAttribute('style') || '') + ' ' + (cell.getAttribute('bgcolor') || '');
     return /#?bbbbbb/i.test(style);
@@ -77,7 +90,7 @@
         const cs = Math.max(1, cell.colSpan || 1);
         const key = r + ':' + c;
         elements.set(key, cell);
-        const entry = { t: cell.textContent.replace(/\s+/g, ' ').trim(), g: isGray(cell), k: key };
+        const entry = { t: cellText(cell), g: isGray(cell), k: key };
         for (let i = 0; i < rs; i++) {
           grid[r + i] = grid[r + i] || [];
           for (let j = 0; j < cs; j++) grid[r + i][c + j] = entry;
@@ -237,7 +250,7 @@
   }
 
   Object.assign(PGP, {
-    classifyMark, parseNum, findGradebookTable, readTableDom, mapColumns, structure,
+    classifyMark, parseNum, findGradebookTable, readTableDom, cellText, mapColumns, structure,
     groupType, detectLang, NOT_PERMITTED_RE,
   });
   if (typeof module !== 'undefined' && module.exports) module.exports = PGP;

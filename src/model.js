@@ -72,6 +72,19 @@
     return h >>> 0;
   }
 
+  /**
+   * Seed for one subject's simulation, built only from its marks, never from text.
+   * Names, group codes and letters differ between the EN / RU / KK interface, and a
+   * name-based seed made the forecast change when the student switched language.
+   */
+  function subjectSeed(s) {
+    const mark = (m) => (m.kind === 'num' ? String(m.value) : m.kind.charAt(0));
+    const groups = (s.groups || []).map((g) => g.type + ':' + g.lessons.map((l) => mark(l.mark)).join(','));
+    const a = s.agg || {};
+    const nums = ['tkAll1', 'rk1', 'r1', 'tkAll2', 'rk2', 'r2', 'admission', 'exam', 'totalPct'].map((k) => (a[k] == null ? '' : a[k]));
+    return hashString(groups.join(';') + '|' + nums.join(','));
+  }
+
   // ---------- Platonus rules ----------
 
   function category(type) {
@@ -340,7 +353,7 @@
     const p = prepare(s, params);
     const point = runOnce(p, params, null);
     const sims = opts.sims || 600;
-    const draw = rng(hashString(s.name || s.key || 'x'));
+    const draw = rng(subjectSeed(s));
     const totals = [];
     let passCount = 0, r1Low = 0, r2Low = 0;
     for (let i = 0; i < sims; i++) {
@@ -543,7 +556,7 @@
   }
 
   Object.assign(PGP, {
-    DEFAULT_PRIORS, LETTERS, letterFor, ruleWeights, resolveWeights, groupTK, halfSlots,
+    DEFAULT_PRIORS, LETTERS, letterFor, subjectSeed, ruleWeights, resolveWeights, groupTK, halfSlots,
     platonusNow, soFar, learnParams, forecastSubject, trainAndValidate, forecastAll,
     lastMarkedWeek, isComplete, subjectKind, maskAt, examNeeded,
   });
